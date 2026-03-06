@@ -1,0 +1,77 @@
+COMPTE RENDU - TP REGRESSION QUADRATIQUE AVEC DESCENTE DE GRADIENT
+====================================================================
+
+OBJECTIF
+Implémenter et entraîner un modèle de régression quadratique pour prédire les prix des maisons.
+Le modèle est entraîné avec la descente de gradient en minimisant la loss MSE.
+
+
+IMPLEMENTATION FINALE
+=====================
+
+PARTIE A - PREPROCESSING
+Chargement et standardisation z-score des données prix_maisons.csv
+Normalisation : x = (x - μx) / σx et y = (y - μy) / σy
+Visualisation scatter plot surface vs prix
+
+
+PARTIE B - MODELE
+quadratic_regression(a, b, c, x) = a*x² + b*x + c
+
+Loss function :
+- mse(y_pred, y_true) = moyenne((y_pred - y_true)²)
+- rmse(y_pred, y_true) = sqrt(mse)
+
+Trois paramètres : a (quadratique), b (linéaire), c (biais)
+Plus flexible qu'un modèle affine (parabole vs droite)
+
+
+PARTIE C - CALCUL DES GRADIENTS
+Erreur : ei = ŷi - yi
+
+Formules dérivées :
+∂L/∂a = 2 * moyenne(ei * xi²)
+∂L/∂b = 2 * moyenne(ei * xi)
+∂L/∂c = 2 * moyenne(ei)
+
+Implémentation des trois fonctions :
+def grad_a(y_pred, y_true, x) : retourne le gradient pour a
+def grad_b(y_pred, y_true, x) : retourne le gradient pour b
+def grad_c(y_pred, y_true) : retourne le gradient pour c
+
+
+PARTIE D - BACKPROPAGATION
+def backpropagation_quadratic(x, y, a, b, c, learning_rate):
+    y_pred = quadratic_regression(a, b, c, x)
+    dL_da = grad_a(y_pred, y, x)
+    dL_db = grad_b(y_pred, y, x)
+    dL_dc = grad_c(y_pred, y)
+    
+    a = a - learning_rate * dL_da
+    b = b - learning_rate * dL_db
+    c = c - learning_rate * dL_dc
+    return a, b, c, rmse(y_pred, y)
+
+Mise à jour : poids ← poids - η * gradient
+Learning rate η = 0.01
+
+
+PARTIE E - BOUCLE D'ENTRAINEMENT
+def gradient_descent_quadratic(x, y, epochs, learning_rate):
+    Initialisation aléatoire de a, b, c
+    Pour chaque epoch :
+        - Appel backpropagation_quadratic
+        - Stockage de la RMSE
+    Retour : paramètres finaux et historique RMSE
+
+Epochs : 1000
+Learning rate : 0.01
+
+
+RESULTATS FINAUX
+Graphique 1 : Données + courbe prédite
+Graphique 2 : RMSE décroissante au fil des epochs
+
+Affichage :
+- RMSE final
+- Paramètres finaux (a, b, c)
